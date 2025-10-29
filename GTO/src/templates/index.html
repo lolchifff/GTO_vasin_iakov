@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГТО</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Выберите дату для теста</h1>
+        
+        <form method="POST" action="/">
+            <label for="first_name">Имя:</label>
+            <input type="text" id="first_name" name="first_name" required>
+
+            <label for="last_name">Фамилия:</label>
+            <input type="text" id="last_name" name="last_name" required>
+
+            <label for="patronymic">Отчество:</label>
+            <input type="text" id="patronymic" name="patronymic" required>
+
+            <label for="test_date">Дата испытания:</label>
+            <select id="test_date" name="test_date">
+                {% for date in available_test_dates %}
+                    <option value="{{ date.id }}">{{ date.test_date }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Зарегистрироваться</button>
+        </form>
+
+        <h2>Доступные тестовые даты</h2>
+        <table>
+            <tr>
+                <th>Дата</th>
+                <th>Статус</th>
+            </tr>
+            {% for date in available_test_dates %}
+                <tr>
+                    <td>{{ date.test_date }}</td>
+                    <td>{{ "Доступно" if date.available else "Недоступно" }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+
+        <!-- Добавим ссылки для перехода на другие страницы -->
+        <div>
+            <h3>Администрирование</h3>
+            <ul>
+                <li><a href="{{ url_for('add_test_dates') }}">Добавить тестовые даты</a></li>
+                <li><a href="{{ url_for('add_vacations') }}">Добавить отпуск сотрудников</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

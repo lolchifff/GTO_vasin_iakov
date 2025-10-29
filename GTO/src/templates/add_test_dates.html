@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавить даты испытаний</title>
+</head>
+<body>
+    <h1>Добавить даты испытаний</h1>
+    <form method="POST">
+        <label for="test_date">Дата испытания (гггг-мм-дд):</label>
+        <input type="text" id="test_date" name="test_date" required><br>
+
+        <button type="submit">Добавить дату</button>
+    </form>
+
+    <a href="{{ url_for('index') }}">Вернуться к регистрации</a><br>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавить отпуска сотрудников</title>
+</head>
+<body>
+    <h1>Добавить отпуска сотрудников</h1>
+    <form method="POST">
+        <label for="employee_name">ФИО сотрудника:</label>
+        <input type="text" id="employee_name" name="employee_name" required><br>
+
+        <label for="vacation_date">Дата отпуска (гггг-мм-дд):</label>
+        <input type="text" id="vacation_date" name="vacation_date" required><br>
+
+        <button type="submit">Добавить отпуск</button>
+    </form>
+
+    <a href="{{ url_for('index') }}">Вернуться к регистрации</a><br>
+</body>
+</html>
